@@ -1,0 +1,664 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.sidebar{width:220px;min-height:600px;background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);padding:16px 0;flex-shrink:0}
+.logo{padding:12px 20px 20px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:8px}
+.logo-mark{width:32px;height:32px;border-radius:6px;background:linear-gradient(135deg,#1a6ed8,#0f9e6e);color:white;font-weight:500;font-size:13px;display:flex;align-items:center;justify-content:center}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);border-radius:0;transition:background 0.15s,color 0.15s}
+.nav-item:hover{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-item.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border-left:2px solid #1a6ed8}
+.nav-icon{font-size:14px;width:16px;text-align:center}
+.main{flex:1;padding:24px;overflow:auto;min-height:600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.page-title{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.page-sub{font-size:13px;color:var(--color-text-secondary);margin-top:2px}
+.btn{padding:7px 14px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-primary{background:#1a6ed8;color:white;border-color:#1a6ed8}
+.btn-primary:hover{background:#155fc4;border-color:#155fc4}
+.btn-danger{background:var(--color-background-danger);color:var(--color-text-danger);border-color:var(--color-border-danger)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:20px}
+.metric-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:16px;flex:1}
+.metric-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.metric-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+input,select,textarea{font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary);background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1a6ed8;box-shadow:0 0 0 2px rgba(26,110,216,0.15)}
+label{font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:5px}
+.form-group{margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.tag-blue{background:var(--color-background-info);color:var(--color-text-info)}
+.tag-green{background:var(--color-background-success);color:var(--color-text-success)}
+.tag-amber{background:var(--color-background-warning);color:var(--color-text-warning)}
+.tag-red{background:var(--color-background-danger);color:var(--color-text-danger)}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{text-align:left;padding:8px 12px;font-size:11px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);text-transform:uppercase;letter-spacing:0.5px}
+.table td{padding:10px 12px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle}
+.table tr:last-child td{border-bottom:none}
+.table tr:hover td{background:var(--color-background-secondary)}
+.upload-zone{border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:32px;text-align:center;cursor:pointer;transition:border-color 0.2s,background 0.2s}
+.upload-zone:hover,.upload-zone.dragover{border-color:#1a6ed8;background:var(--color-background-info)}
+.img-thumb{width:48px;height:48px;border-radius:var(--border-radius-md);object-fit:cover;border:0.5px solid var(--color-border-tertiary)}
+.img-thumb-placeholder{width:48px;height:48px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;font-size:18px}
+.section-divider{font-size:11px;font-weight:500;color:var(--color-text-tertiary);padding:4px 20px 2px;text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.toast{position:fixed;bottom:20px;right:20px;background:#1a6ed8;color:white;padding:10px 18px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;z-index:999;opacity:0;transition:opacity 0.3s}
+.toast.show{opacity:1}
+.preview-img{width:100%;max-height:180px;object-fit:cover;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);margin-top:8px}
+.badge-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:flex-start;justify-content:center;padding-top:40px;z-index:50;border-radius:var(--border-radius-lg)}
+.modal{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:24px;width:520px;max-width:95%;max-height:80vh;overflow-y:auto}
+</style>
+
+<h2 class="sr-only">Domain Networks admin panel for managing products, blogs, and site content</h2>
+
+<div style="display:flex;min-height:600px;position:relative;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden">
+
+<div class="sidebar" id="sidebar">
+  <div class="logo">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="logo-mark">DN</div>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Admin Panel</div>
+        <div style="font-size:10px;color:var(--color-text-tertiary)">Domain Networks</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">Overview</div>
+  <div class="nav-item active" onclick="navigate('dashboard',this)"><span class="nav-icon">▦</span> Dashboard</div>
+  
+  <div class="section-divider">Catalog</div>
+  <div class="nav-item" onclick="navigate('products',this)"><span class="nav-icon">◈</span> Products</div>
+  <div class="nav-item" onclick="navigate('upload',this)"><span class="nav-icon">⤒</span> Upload Images</div>
+  
+  <div class="section-divider">Content</div>
+  <div class="nav-item" onclick="navigate('blogs',this)"><span class="nav-icon">✎</span> Blogs</div>
+  <div class="nav-item" onclick="navigate('services',this)"><span class="nav-icon">◉</span> Services</div>
+  <div class="nav-item" onclick="navigate('slides',this)"><span class="nav-icon">⊟</span> Hero Slides</div>
+  
+  <div class="section-divider">Enquiries</div>
+  <div class="nav-item" onclick="navigate('enquiries',this)"><span class="nav-icon">✉</span> Enquiries <span style="margin-left:auto;background:var(--color-background-info);color:var(--color-text-info);border-radius:10px;padding:1px 6px;font-size:10px">3</span></div>
+
+  <div style="padding:16px 20px;margin-top:auto;border-top:0.5px solid var(--color-border-tertiary);position:absolute;bottom:0;width:100%">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="width:28px;height:28px;border-radius:50%;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-info)">AD</div>
+      <div>
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-primary)">Admin</div>
+        <div style="font-size:10px;color:var(--color-text-tertiary)">admin@domainnetworks.in</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="main-content">
+</div>
+
+<div id="modal-root"></div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const state = {
+  products: [
+    {id:1,name:'Cisco ISR 4321 Router',category:'Routers',series:'4000 Series',price:'₹85,000',stock:'In Stock',img:null,featured:true},
+    {id:2,name:'Catalyst 2960X-48FPD Switch',category:'Switches',series:'2960 Series',price:'₹1,20,000',stock:'In Stock',img:null,featured:false},
+    {id:3,name:'ASA 5506-X Firewall',category:'Firewalls',series:'ASA 5500 Series',price:'₹65,000',stock:'Low Stock',img:null,featured:true},
+    {id:4,name:'Cisco 9120 Access Point',category:'Wireless APs',series:'9000 Series',price:'₹28,000',stock:'In Stock',img:null,featured:false},
+    {id:5,name:'IP Phone 8861',category:'IP Phones',series:'8800 Series',price:'₹18,500',stock:'Out of Stock',img:null,featured:false},
+  ],
+  blogs: [
+    {id:1,title:'Wi-Fi 6 vs Wi-Fi 5: What Your Business Needs',cat:'Wireless',date:'Mar 2024',status:'Published',body:''},
+    {id:2,title:'Essential Cisco Switch Configuration Commands',cat:'Switches',date:'Feb 2024',status:'Published',body:''},
+    {id:3,title:'Best Cisco Router for Home Lab',cat:'Routers',date:'Jan 2024',status:'Draft',body:''},
+    {id:4,title:'How to Set Up a Cisco 5520 Wireless Controller',cat:'Controllers',date:'Dec 2023',status:'Published',body:''},
+  ],
+  enquiries: [
+    {id:1,name:'Rajesh Kumar',email:'rajesh@tech.com',phone:'+91 98765 43210',msg:'Need 10 units of Catalyst 2960 switches for office expansion.',date:'Apr 15',status:'New'},
+    {id:2,name:'Priya Sharma',email:'priya@infra.co',phone:'+91 87654 32109',msg:'Looking for AMC contract for 50 Cisco devices.',date:'Apr 14',status:'New'},
+    {id:3,name:'Mohammed Ali',email:'mali@startup.io',phone:'+91 76543 21098',msg:'Interested in IT equipment rental for 3 months.',date:'Apr 12',status:'New'},
+    {id:4,name:'Anita Reddy',email:'anita@corp.in',phone:'+91 65432 10987',msg:'Quote required for enterprise security setup.',date:'Apr 10',status:'Replied'},
+  ],
+  slides:[
+    {id:1,title:'Rentals & Leasing Services',subtitle:'Flexible Cisco, HP, IBM & Dell Server rentals — from short term to long term leases.',cta:'Explore Rentals'},
+    {id:2,title:'Enterprise Security Solutions',subtitle:'Transform your business with industry-leading enterprise security hardware and software.',cta:'Learn More'},
+    {id:3,title:'Complete IT Solutions',subtitle:'End-to-end IT infrastructure solutions customized for your business goals.',cta:'Get Started'},
+  ],
+  nextProductId:6, nextBlogId:5
+};
+
+let currentPage = 'dashboard';
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function navigate(page, el){
+  currentPage=page;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  render();
+}
+
+function render(){
+  const pages={
+    dashboard:renderDashboard,
+    products:renderProducts,
+    upload:renderUpload,
+    blogs:renderBlogs,
+    services:renderServices,
+    slides:renderSlides,
+    enquiries:renderEnquiries
+  };
+  const fn=pages[currentPage]||renderDashboard;
+  document.getElementById('main-content').innerHTML=fn();
+  bindEvents();
+}
+
+function renderDashboard(){
+  const newEnq=state.enquiries.filter(e=>e.status==='New').length;
+  return `
+  <div class="topbar">
+    <div><div class="page-title">Dashboard</div><div class="page-sub">Welcome back, Admin</div></div>
+    <div style="font-size:12px;color:var(--color-text-tertiary)">${new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+  </div>
+  <div style="display:flex;gap:12px;margin-bottom:24px">
+    <div class="metric-card"><div class="metric-label">Total Products</div><div class="metric-val">${state.products.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Blog Posts</div><div class="metric-val">${state.blogs.length}</div></div>
+    <div class="metric-card"><div class="metric-label">New Enquiries</div><div class="metric-val" style="color:var(--color-text-info)">${newEnq}</div></div>
+    <div class="metric-card"><div class="metric-label">Published Blogs</div><div class="metric-val">${state.blogs.filter(b=>b.status==='Published').length}</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px">
+    <div class="card">
+      <div style="font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary)">Recent Enquiries</div>
+      <table class="table">
+        <thead><tr><th>Name</th><th>Service Interest</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          ${state.enquiries.slice(0,3).map(e=>`<tr>
+            <td><div style="font-weight:500">${e.name}</div><div style="font-size:11px;color:var(--color-text-secondary)">${e.email}</div></td>
+            <td style="font-size:12px;color:var(--color-text-secondary);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.msg}</td>
+            <td style="font-size:12px;color:var(--color-text-secondary)">${e.date}</td>
+            <td><span class="tag ${e.status==='New'?'tag-blue':'tag-green'}">${e.status}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div style="font-size:14px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary)">Quick Actions</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-primary" onclick="navigate('upload',document.querySelector('[onclick*=upload]'))">+ Upload Product Image</button>
+        <button class="btn" onclick="navigate('products',document.querySelector('[onclick*=products]'))">+ Add New Product</button>
+        <button class="btn" onclick="navigate('blogs',document.querySelector('[onclick*=blogs]'))">+ Write Blog Post</button>
+        <button class="btn" onclick="navigate('enquiries',document.querySelector('[onclick*=enquiries]'))">View All Enquiries</button>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:0.5px solid var(--color-border-tertiary)">
+        <div style="font-size:12px;font-weight:500;margin-bottom:8px;color:var(--color-text-secondary)">Stock Alerts</div>
+        ${state.products.filter(p=>p.stock!=='In Stock').map(p=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px;border-bottom:0.5px solid var(--color-border-tertiary)">
+          <span style="color:var(--color-text-primary)">${p.name.split(' ').slice(0,3).join(' ')}</span>
+          <span class="tag ${p.stock==='Low Stock'?'tag-amber':'tag-red'}">${p.stock}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderProducts(){
+  return `
+  <div class="topbar">
+    <div><div class="page-title">Products</div><div class="page-sub">${state.products.length} products in catalog</div></div>
+    <button class="btn btn-primary" onclick="openAddProduct()">+ Add Product</button>
+  </div>
+  <div class="card" style="padding:0">
+    <div style="padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;gap:8px">
+      <input placeholder="Search products..." style="max-width:240px" id="prod-search" oninput="filterProds()"/>
+      <select id="cat-filter" onchange="filterProds()"><option value="">All Categories</option><option>Routers</option><option>Switches</option><option>Firewalls</option><option>Wireless APs</option><option>IP Phones</option></select>
+    </div>
+    <table class="table" id="prod-table">
+      <thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th>Actions</th></tr></thead>
+      <tbody id="prod-tbody">${buildProductRows(state.products)}</tbody>
+    </table>
+  </div>`;
+}
+
+function buildProductRows(products){
+  return products.map(p=>`<tr id="prow-${p.id}">
+    <td>${p.img?`<img src="${p.img}" class="img-thumb"/>`:`<div class="img-thumb-placeholder">◈</div>`}</td>
+    <td><div style="font-weight:500;font-size:13px">${p.name}</div><div style="font-size:11px;color:var(--color-text-secondary)">${p.series}</div></td>
+    <td><span class="tag tag-blue">${p.category}</span></td>
+    <td style="font-weight:500">${p.price}</td>
+    <td><span class="tag ${p.stock==='In Stock'?'tag-green':p.stock==='Low Stock'?'tag-amber':'tag-red'}">${p.stock}</span></td>
+    <td style="text-align:center"><input type="checkbox" ${p.featured?'checked':''} onchange="toggleFeatured(${p.id},this.checked)" style="width:auto"/></td>
+    <td><div style="display:flex;gap:6px">
+      <button class="btn" style="padding:4px 10px;font-size:12px" onclick="openEditProduct(${p.id})">Edit</button>
+      <button class="btn btn-danger" style="padding:4px 10px;font-size:12px" onclick="deleteProduct(${p.id})">Delete</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function filterProds(){
+  const q=document.getElementById('prod-search').value.toLowerCase();
+  const cat=document.getElementById('cat-filter').value;
+  const filtered=state.products.filter(p=>{
+    const matchQ=p.name.toLowerCase().includes(q)||p.series.toLowerCase().includes(q);
+    const matchC=!cat||p.category===cat;
+    return matchQ&&matchC;
+  });
+  document.getElementById('prod-tbody').innerHTML=buildProductRows(filtered);
+}
+
+function toggleFeatured(id,val){
+  const p=state.products.find(x=>x.id===id);
+  if(p){p.featured=val; showToast(val?'Marked as featured':'Removed from featured');}
+}
+
+function deleteProduct(id){
+  if(!confirm('Delete this product?'))return;
+  state.products=state.products.filter(p=>p.id!==id);
+  document.getElementById('prod-tbody').innerHTML=buildProductRows(state.products);
+  showToast('Product deleted');
+}
+
+function openAddProduct(){
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary)">Add New Product</div>
+      <button class="btn" onclick="closeModal()" style="padding:4px 10px">✕</button>
+    </div>
+    <div class="grid2">
+      <div class="form-group"><label>Product Name</label><input id="pn-name" placeholder="e.g. Cisco ISR 4431"/></div>
+      <div class="form-group"><label>Category</label><select id="pn-cat"><option>Routers</option><option>Switches</option><option>Firewalls</option><option>Wireless APs</option><option>IP Phones</option><option>Controllers</option></select></div>
+    </div>
+    <div class="grid2">
+      <div class="form-group"><label>Series / Model</label><input id="pn-series" placeholder="e.g. 4000 Series"/></div>
+      <div class="form-group"><label>Price (₹)</label><input id="pn-price" placeholder="e.g. ₹95,000"/></div>
+    </div>
+    <div class="form-group"><label>Stock Status</label><select id="pn-stock"><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option></select></div>
+    <div class="form-group"><label>Product Image</label>
+      <div class="upload-zone" onclick="document.getElementById('pn-img-input').click()" id="pn-dropzone">
+        <div style="font-size:22px;margin-bottom:6px">⤒</div>
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Click to upload image</div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">PNG, JPG up to 5MB</div>
+      </div>
+      <input type="file" id="pn-img-input" accept="image/*" style="display:none" onchange="previewModalImg(this,'pn-preview')"/>
+      <img id="pn-preview" style="display:none" class="preview-img"/>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveNewProduct()">Save Product</button>
+    </div>
+  `);
+}
+
+function openEditProduct(id){
+  const p=state.products.find(x=>x.id===id);
+  if(!p)return;
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary)">Edit Product</div>
+      <button class="btn" onclick="closeModal()" style="padding:4px 10px">✕</button>
+    </div>
+    <div class="grid2">
+      <div class="form-group"><label>Product Name</label><input id="ep-name" value="${p.name}"/></div>
+      <div class="form-group"><label>Category</label><select id="ep-cat">${['Routers','Switches','Firewalls','Wireless APs','IP Phones','Controllers'].map(c=>`<option${c===p.category?' selected':''}>${c}</option>`).join('')}</select></div>
+    </div>
+    <div class="grid2">
+      <div class="form-group"><label>Series</label><input id="ep-series" value="${p.series}"/></div>
+      <div class="form-group"><label>Price</label><input id="ep-price" value="${p.price}"/></div>
+    </div>
+    <div class="form-group"><label>Stock Status</label><select id="ep-stock">${['In Stock','Low Stock','Out of Stock'].map(s=>`<option${s===p.stock?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="form-group"><label>Update Image (optional)</label>
+      <div class="upload-zone" onclick="document.getElementById('ep-img-input').click()">
+        ${p.img?`<img src="${p.img}" style="max-height:80px;border-radius:4px"/>`:`<div><div style="font-size:22px">⤒</div><div style="font-size:13px;color:var(--color-text-primary)">Replace image</div></div>`}
+      </div>
+      <input type="file" id="ep-img-input" accept="image/*" style="display:none" onchange="previewModalImg(this,'ep-preview')"/>
+      <img id="ep-preview" style="display:none" class="preview-img"/>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEditProduct(${id})">Save Changes</button>
+    </div>
+  `);
+}
+
+function saveNewProduct(){
+  const name=document.getElementById('pn-name').value.trim();
+  if(!name){alert('Please enter a product name');return;}
+  const imgEl=document.getElementById('pn-preview');
+  state.products.push({
+    id:state.nextProductId++,
+    name,
+    category:document.getElementById('pn-cat').value,
+    series:document.getElementById('pn-series').value||'-',
+    price:document.getElementById('pn-price').value||'Price on request',
+    stock:document.getElementById('pn-stock').value,
+    img:imgEl&&imgEl.style.display!=='none'?imgEl.src:null,
+    featured:false
+  });
+  closeModal(); render(); showToast('Product added successfully');
+}
+
+function saveEditProduct(id){
+  const p=state.products.find(x=>x.id===id);
+  if(!p)return;
+  p.name=document.getElementById('ep-name').value;
+  p.category=document.getElementById('ep-cat').value;
+  p.series=document.getElementById('ep-series').value;
+  p.price=document.getElementById('ep-price').value;
+  p.stock=document.getElementById('ep-stock').value;
+  const imgEl=document.getElementById('ep-preview');
+  if(imgEl&&imgEl.style.display!=='none')p.img=imgEl.src;
+  closeModal(); render(); showToast('Product updated');
+}
+
+function renderUpload(){
+  return `
+  <div class="topbar">
+    <div><div class="page-title">Upload Images</div><div class="page-sub">Manage product and content images</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card">
+      <div style="font-size:14px;font-weight:500;margin-bottom:16px;color:var(--color-text-primary)">Upload Product Images</div>
+      <div class="form-group"><label>Select Product</label>
+        <select id="up-product">
+          <option value="">-- Choose product --</option>
+          ${state.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="upload-zone" id="up-zone" onclick="document.getElementById('up-file').click()"
+        ondragover="event.preventDefault();this.classList.add('dragover')"
+        ondragleave="this.classList.remove('dragover')"
+        ondrop="handleDrop(event)">
+        <div style="font-size:32px;margin-bottom:8px">⤒</div>
+        <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Drag & drop or click to upload</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px">PNG, JPG, WebP — max 5MB each</div>
+      </div>
+      <input type="file" id="up-file" accept="image/*" multiple style="display:none" onchange="handleUploadFiles(this.files)"/>
+      <div id="up-preview-area" style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="applyUploads()">Attach to Product</button>
+    </div>
+    <div class="card">
+      <div style="font-size:14px;font-weight:500;margin-bottom:16px;color:var(--color-text-primary)">Product Image Library</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px" id="library">
+        ${state.products.map(p=>`
+        <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden">
+          ${p.img?`<img src="${p.img}" style="width:100%;height:80px;object-fit:cover"/>`:`<div style="width:100%;height:80px;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:24px">◈</div>`}
+          <div style="padding:8px">
+            <div style="font-size:11px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+            <div style="font-size:10px;color:var(--color-text-tertiary)">${p.img?'Has image':'No image'}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+let uploadedFiles=[];
+function handleUploadFiles(files){
+  uploadedFiles=Array.from(files);
+  const area=document.getElementById('up-preview-area');
+  area.innerHTML='';
+  uploadedFiles.forEach(f=>{
+    const url=URL.createObjectURL(f);
+    const el=document.createElement('div');
+    el.style.cssText='position:relative';
+    el.innerHTML=`<img src="${url}" style="width:100%;height:64px;object-fit:cover;border-radius:6px;border:0.5px solid var(--color-border-tertiary)"/><div style="font-size:10px;color:var(--color-text-secondary);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</div>`;
+    area.appendChild(el);
+  });
+}
+
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('up-zone').classList.remove('dragover');
+  handleUploadFiles(e.dataTransfer.files);
+}
+
+function applyUploads(){
+  const pid=parseInt(document.getElementById('up-product').value);
+  if(!pid){showToast('Please select a product first');return;}
+  if(!uploadedFiles.length){showToast('Please select an image first');return;}
+  const p=state.products.find(x=>x.id===pid);
+  if(p){
+    p.img=URL.createObjectURL(uploadedFiles[0]);
+    showToast('Image attached to '+p.name.split(' ').slice(0,2).join(' '));
+    uploadedFiles=[];
+    render();
+  }
+}
+
+function previewModalImg(input,previewId){
+  const file=input.files[0];
+  if(!file)return;
+  const el=document.getElementById(previewId);
+  el.src=URL.createObjectURL(file);
+  el.style.display='block';
+}
+
+function renderBlogs(){
+  return `
+  <div class="topbar">
+    <div><div class="page-title">Blog Posts</div><div class="page-sub">${state.blogs.length} articles</div></div>
+    <button class="btn btn-primary" onclick="openAddBlog()">+ New Post</button>
+  </div>
+  <div class="card" style="padding:0">
+    <table class="table">
+      <thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${state.blogs.map(b=>`<tr>
+          <td style="max-width:240px"><div style="font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b.title}</div></td>
+          <td><span class="tag tag-blue">${b.cat}</span></td>
+          <td style="font-size:12px;color:var(--color-text-secondary)">${b.date}</td>
+          <td><span class="tag ${b.status==='Published'?'tag-green':'tag-amber'}">${b.status}</span></td>
+          <td><div style="display:flex;gap:6px">
+            <button class="btn" style="padding:4px 10px;font-size:12px" onclick="editBlog(${b.id})">Edit</button>
+            <button class="btn" style="padding:4px 10px;font-size:12px" onclick="toggleBlogStatus(${b.id})">${b.status==='Published'?'Unpublish':'Publish'}</button>
+            <button class="btn btn-danger" style="padding:4px 10px;font-size:12px" onclick="deleteBlog(${b.id})">Delete</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function openAddBlog(){
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary)">New Blog Post</div>
+      <button class="btn" onclick="closeModal()" style="padding:4px 10px">✕</button>
+    </div>
+    <div class="grid2">
+      <div class="form-group" style="grid-column:1/-1"><label>Title</label><input id="bl-title" placeholder="Blog post title..."/></div>
+    </div>
+    <div class="grid2">
+      <div class="form-group"><label>Category</label><select id="bl-cat"><option>Routers</option><option>Switches</option><option>Wireless</option><option>Firewalls</option><option>Controllers</option><option>General</option></select></div>
+      <div class="form-group"><label>Status</label><select id="bl-status"><option>Draft</option><option>Published</option></select></div>
+    </div>
+    <div class="form-group"><label>Content</label><textarea id="bl-body" rows="5" placeholder="Write your blog content here..."></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveNewBlog()">Save Post</button>
+    </div>
+  `);
+}
+
+function saveNewBlog(){
+  const title=document.getElementById('bl-title').value.trim();
+  if(!title){showToast('Please enter a title');return;}
+  const now=new Date();
+  state.blogs.unshift({
+    id:state.nextBlogId++,
+    title,
+    cat:document.getElementById('bl-cat').value,
+    date:now.toLocaleDateString('en-US',{month:'short',year:'numeric'}),
+    status:document.getElementById('bl-status').value,
+    body:document.getElementById('bl-body').value
+  });
+  closeModal(); render(); showToast('Blog post saved');
+}
+
+function toggleBlogStatus(id){
+  const b=state.blogs.find(x=>x.id===id);
+  if(b){b.status=b.status==='Published'?'Draft':'Published'; render(); showToast('Status updated');}
+}
+
+function deleteBlog(id){
+  if(!confirm('Delete this blog post?'))return;
+  state.blogs=state.blogs.filter(b=>b.id!==id);
+  render(); showToast('Blog deleted');
+}
+
+function editBlog(id){
+  const b=state.blogs.find(x=>x.id===id);
+  if(!b)return;
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary)">Edit Blog Post</div>
+      <button class="btn" onclick="closeModal()" style="padding:4px 10px">✕</button>
+    </div>
+    <div class="form-group"><label>Title</label><input id="ebl-title" value="${b.title.replace(/"/g,'&quot;')}"/></div>
+    <div class="grid2">
+      <div class="form-group"><label>Category</label><select id="ebl-cat">${['Routers','Switches','Wireless','Firewalls','Controllers','General'].map(c=>`<option${c===b.cat?' selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="form-group"><label>Status</label><select id="ebl-status">${['Draft','Published'].map(s=>`<option${s===b.status?' selected':''}>${s}</option>`).join('')}</select></div>
+    </div>
+    <div class="form-group"><label>Content</label><textarea id="ebl-body" rows="5">${b.body||''}</textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEditBlog(${id})">Save Changes</button>
+    </div>
+  `);
+}
+
+function saveEditBlog(id){
+  const b=state.blogs.find(x=>x.id===id);
+  if(!b)return;
+  b.title=document.getElementById('ebl-title').value;
+  b.cat=document.getElementById('ebl-cat').value;
+  b.status=document.getElementById('ebl-status').value;
+  b.body=document.getElementById('ebl-body').value;
+  closeModal(); render(); showToast('Blog updated');
+}
+
+function renderServices(){
+  const svcs=[
+    {icon:'🛡️',title:'Enterprise Security Solutions',color:'#1a6ed8'},
+    {icon:'🌐',title:'Passive Network Solutions',color:'#0f9e6e'},
+    {icon:'🔀',title:'Router & Switch Solutions',color:'#7c3aed'},
+    {icon:'🔧',title:'Network Maintenance (AMC)',color:'#d4620a'},
+    {icon:'🛠️',title:'Repair, Service & Support',color:'#c01c5a'},
+    {icon:'📋',title:'Implementation Services',color:'#0891b2'},
+  ];
+  return `
+  <div class="topbar">
+    <div><div class="page-title">Services</div><div class="page-sub">Edit service descriptions shown on homepage</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    ${svcs.map((s,i)=>`
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="width:36px;height:36px;border-radius:8px;background:${s.color}18;display:flex;align-items:center;justify-content:center;font-size:18px">${s.icon}</div>
+        <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${s.title}</div>
+      </div>
+      <div class="form-group"><label>Description</label>
+        <textarea rows="3" id="svc-${i}" style="font-size:12px">${['Complete enterprise security through right selection of hardware and software.','Optimum networking solutions high on quality and low on maintenance cost.','Single-source solution for a wide range of internetworking devices.','Save 50–90% on hardware maintenance without compromising performance.','Qualified professionals with 100% satisfaction guaranteed.','We take ownership of the project throughout the full implementation cycle.'][i]}</textarea>
+      </div>
+      <button class="btn" style="font-size:12px;padding:5px 12px" onclick="showToast('Service ${i+1} saved')">Save</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderSlides(){
+  return `
+  <div class="topbar">
+    <div><div class="page-title">Hero Slides</div><div class="page-sub">Edit homepage banner carousel content</div></div>
+    <button class="btn btn-primary" onclick="addSlide()">+ Add Slide</button>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    ${state.slides.map((s,i)=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary)">Slide ${i+1}</div>
+        ${state.slides.length>1?`<button class="btn btn-danger" style="padding:4px 10px;font-size:12px" onclick="deleteSlide(${s.id})">Remove</button>`:''}
+      </div>
+      <div class="grid2">
+        <div class="form-group"><label>Headline</label><input id="sl-title-${s.id}" value="${s.title}"/></div>
+        <div class="form-group"><label>CTA Button Text</label><input id="sl-cta-${s.id}" value="${s.cta}"/></div>
+      </div>
+      <div class="form-group"><label>Subtitle</label><textarea id="sl-sub-${s.id}" rows="2">${s.subtitle}</textarea></div>
+      <button class="btn" style="font-size:12px;padding:5px 12px" onclick="saveSlide(${s.id})">Save Slide</button>
+    </div>`).join('')}
+  </div>`;
+}
+
+function saveSlide(id){
+  const s=state.slides.find(x=>x.id===id);
+  if(!s)return;
+  s.title=document.getElementById('sl-title-'+id).value;
+  s.cta=document.getElementById('sl-cta-'+id).value;
+  s.subtitle=document.getElementById('sl-sub-'+id).value;
+  showToast('Slide saved');
+}
+
+function addSlide(){
+  const id=Date.now();
+  state.slides.push({id,title:'New Slide Title',subtitle:'Slide subtitle text here.',cta:'Learn More'});
+  render(); showToast('Slide added');
+}
+
+function deleteSlide(id){
+  state.slides=state.slides.filter(s=>s.id!==id);
+  render(); showToast('Slide removed');
+}
+
+function renderEnquiries(){
+  return `
+  <div class="topbar">
+    <div><div class="page-title">Enquiries</div><div class="page-sub">${state.enquiries.filter(e=>e.status==='New').length} new messages</div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    ${state.enquiries.map(e=>`
+    <div class="card" style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;border-left:3px solid ${e.status==='New'?'#1a6ed8':'var(--color-border-tertiary)'}">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-info)">${e.name.split(' ').map(n=>n[0]).join('')}</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${e.name}</div>
+            <div style="font-size:11px;color:var(--color-text-secondary)">${e.email} · ${e.phone}</div>
+          </div>
+          <span class="tag ${e.status==='New'?'tag-blue':'tag-green'}" style="margin-left:8px">${e.status}</span>
+          <span style="font-size:11px;color:var(--color-text-tertiary);margin-left:auto">${e.date}</span>
+        </div>
+        <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-left:42px">${e.msg}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:90px">
+        ${e.status==='New'?`<button class="btn" style="font-size:11px;padding:5px 8px" onclick="markReplied(${e.id})">Mark Replied</button>`:''}
+        <button class="btn btn-danger" style="font-size:11px;padding:5px 8px" onclick="deleteEnquiry(${e.id})">Delete</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function markReplied(id){
+  const e=state.enquiries.find(x=>x.id===id);
+  if(e){e.status='Replied'; render(); showToast('Marked as replied');}
+}
+
+function deleteEnquiry(id){
+  state.enquiries=state.enquiries.filter(e=>e.id!==id);
+  render(); showToast('Enquiry deleted');
+}
+
+function showModal(html){
+  const root=document.getElementById('modal-root');
+  root.innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`;
+}
+
+function closeModal(){
+  document.getElementById('modal-root').innerHTML='';
+}
+
+function bindEvents(){}
+
+render();
+</script>
